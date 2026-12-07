@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ZagazigClassic</title>
+  <style>
+    :root {
+      --bg: #0a1020;
+      --pn: #111a2e;
+      --p2: #172340;
+      --ln: #25375c;
+      --tx: #e5ecf8;
+      --mu: #8ea3c4;
+      --ac: #38bdf8;
+      --ok: #34d399;
+      --bd: #f87171;
+      --hl: #0e7490;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    html {
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 70px);
+    }
+    *, *:before, *:after {
+      box-sizing: inherit;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--pn);
+      z-index: 10;
+    }
+    header {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 9;
+      background: var(--pn);
+      border-bottom: 1px solid var(--ln);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 16px;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .logo b {
+      color: var(--ac);
+    }
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 54px);
+    }
+    nav {
+      width: 200px;
+      flex-shrink: 0;
+      background: var(--pn);
+      border-right: 1px solid var(--ln);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: sticky;
+      top: calc(env(safe-area-inset-top, 0px) + 54px);
+      height: calc(100vh - 54px);
+    }
+    nav button {
+      width: 100%;
+    }
+    nav button, .btn {
+      font: inherit;
+      background: var(--p2);
+      color: var(--tx);
+      border: 1px solid var(--ln);
+      border-radius: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 38px;
+      transition: border-color .2s;
+    }
+    nav button.on, .btn.pri {
+      background: var(--ac);
+      border-color: var(--ac);
+      color: #04121f;
+    }
+    .btn:hover, nav button:hover:not(:disabled) {
+      border-color: var(--ac);
+    }
+    nav button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+    main {
+      flex: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 16px 60px;
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(26px, 5vw, 42px);
+      line-height: 1.15;
+      margin: .2em 0;
+    }
+    h2 {
+      margin: .2em 0 .4em;
+    }
+    h3 {
+      margin: 0 0 .4em;
+    }
+    .mut, small {
+      color: var(--mu);
+    }
+    .cards, .g3 {
+      display: grid;
+      gap: 14px;
+    }
+    .cards {
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+    .g3 {
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    }
+    .card, .pn {
+      background: var(--pn);
+      border: 1px solid var(--ln);
+      border-radius: 12px;
+      padding: 16px;
+      min-width: 0;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .card .btn {
+      margin-top: auto;
+    }
+    .chip {
+      display: inline-block;
+      font-size: 12px;
+      border: 1px solid var(--ac);
+      color: var(--ac);
+      border-radius: 99px;
+      padding: 1px 9px;
+      align-self: center;
+    }
+    .fact {
+      color: var(--mu);
+      font-size: 13px;
+    }
+    input, textarea, select {
+      width: 100%;
+      font: inherit;
+      background: var(--p2);
+      color: var(--tx);
+      border: 1px solid var(--ln);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+    code, td, textarea, input {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+    }
+    code {
+      word-break: break-all;
+    }
+    .err {
+      color: var(--bd);
+      margin: 6px 0;
+    }
+    .ok {
+      color: var(--ok);
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+    }
+    .scroll {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    table {
+      border-collapse: collapse;
+      margin: 8px auto;
+    }
+    td {
+      border: 1px solid var(--ln);
+      padding: 3px 8px;
+      text-align: center;
+      min-width: 28px;
+      transition: background .25s;
+    }
+    td.hl {
+      background: var(--hl);
+      color: #fff;
+      font-weight: 700;
+    }
+    .msg {
+      background: var(--p2);
+      border-left: 3px solid var(--ac);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin: 6px 0;
+    }
+    .chart {
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+    }
+    .col {
+      flex: 1;
+      min-width: 16px;
+      text-align: center;
+    }
+    .bars {
+      height: 110px;
+      display: flex;
+      align-items: flex-end;
+      gap: 1px;
+    }
+    .b {
+      flex: 1;
+      display: block;
+    }
+    .b.c {
+      background: var(--ac);
+    }
+    .b.e {
+      background: var(--mu);
+      opacity: .5;
+    }
+    .cand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--ln);
+      padding: 6px 0;
+    }
+    ul {
+      list-style-position: inside;
+      padding: 0;
+    }
+    .cand code {
+      flex: 1;
+      min-width: 160px;
+    }
+    .flow {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      padding-top: 36px;
+      margin: 12px 0;
+    }
+    .node {
+      background: var(--pn);
+      border: 1px solid var(--ln);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      width: 29%;
+      opacity: .55;
+      transition: .3s;
+    }
+    .node.on {
+      opacity: 1;
+      border-color: var(--ac);
+      box-shadow: 0 0 0 2px var(--ac);
+    }
+    .wire {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 20px;
+      border-top: 2px dashed var(--ln);
+    }
+    .pkt {
+      position: absolute;
+      top: 2px;
+      background: var(--ac);
+      color: #04121f;
+      border-radius: 6px;
+      padding: 1px 8px;
+      transition: left .9s;
+      transform: translateX(-50%);
+      max-width: 34%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font: 12px ui-monospace, monospace;
+    }
+    .mi {
+      display: inline-block;
+      margin: 2px 4px 2px 0;
+      font-size: 12px;
+    }
+    .mi input {
+      width: 34px;
+      display: inline-block;
+      padding: 2px;
+      text-align: center;
+    }
+    @media (max-width: 720px) {
+      .layout {
+        flex-direction: column;
+      }
+      nav {
+        width: 100%;
+        height: auto;
+        position: static;
+        flex-direction: row;
+        border-right: none;
+        border-bottom: 1px solid var(--ln);
+        overflow-x: auto;
+      }
+      nav button {
+        width: auto;
+        flex: 1;
+      }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="logo">Zagazig<b>Classic</b></span>
+  </header>
+  <div class="layout">
+    <nav id="nav"></nav>
+    <main id="main"></main>
+  </div>
+  <script>
+    const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const VALID_A = [1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25];
+
+    const mod = (n, m = 26) => ((n % m) + m) % m;
+    const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+    const modInv = (a, m = 26) => {
+      a = mod(a, m);
+      for (let i = 1; i < m; i++) {
+        if ((a * i) % m === 1) return i;
+      }
+      return 0;
+    };
+    const lettersOnly = s => s.toUpperCase().replace(/[^A-Z]/g, '');
+    const isLetter = c => /[A-Z]/.test(c);
+    const fail = msg => { throw new Error(msg); };
+    const randInt = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+    const shuffle = s => {
+      const arr = [...s];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = randInt(i + 1);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr.join('');
+    };
+    const h = (tag, attrs = {}, ...children) => {
+      const el = document.createElement(tag);
+      for (const k in attrs) {
+        const v = attrs[k];
+        if (k === 'class') el.className = v;
+        else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+        else el[k] = v;
+      }
+      children.flat(Infinity).forEach(child => {
+        if (child == null || child === false) return;
+        el.append(child.nodeType ? child : String(child));
+      });
+      return el;
+    };
+    const grid = (rows, highlights = []) => h(
+      'div',
+      { class: 'scroll' },
+      h('table', {}, rows.map((row, r) =>
+        h('tr', {}, row.map((cell, c) =>
+          h('td', { class: highlights.includes(`${r},${c}`) ? 'hl' : '' }, String(cell) === '' ? '\u00a0' : String(cell))
+        ))
+      ))
+    );
+
+    /* ---------- algorithms: every enc/dec returns {out, steps, norm}; steps ARE the execution trace ---------- */
+    function perLetter(text, labels, calc, intro) {
+      const cols = [];
+      const msgs = [];
+      let out = '';
+      let idx = 0;
+
+      for (const ch of text.toUpperCase()) {
+        if (isLetter(ch)) {
+          const r = calc(ch, idx++);
+          cols.push(r.c);
+          msgs.push(r.m);
+          out += r.o;
+        } else {
+          out += ch;
+        }
+      }
+
+      const steps = intro ? [intro] : [];
+      cols.forEach((_, j) => {
+        steps.push({
+          m: msgs[j],
+          g: labels.map((label, r) => [label, ...cols.slice(0, j + 1).map(c => c[r])]),
+          h: labels.map((_, r) => `${r},${j + 1}`)
+        });
+      });
+
+      return { out, steps };
+    }
+
+    function padOrCheck(s, n, dir, errMsg) {
+      if (dir > 0) {
+        while (s.length % n) s += 'X';
+      } else if (s.length % n) {
+        fail(errMsg);
+      }
+      return s;
+    }
+
+    function vigenere(text, key, dir, isVernam) {
+      const K = lettersOnly(key);
+      if (!K) fail('Key must contain at least one letter.');
+      if (isVernam && K.length !== lettersOnly(text).length) {
+        fail(`Vernam (one-time-pad) mode needs a key exactly as long as the message: message ${lettersOnly(text).length} letters, key ${K.length}.`);
+      }
+
+      const introMsg =
+        (isVernam
+          ? 'Vernam, modulo-26 mode: one key letter per message letter, never reused. '
+          : `Vigenère: key “${K}” repeats along the letters (spaces and punctuation are skipped but kept in place). `) +
+        (dir > 0 ? 'C = (P + K) mod 26' : 'P = (C − K) mod 26');
+
+      return perLetter(
+        text,
+        ['Text', 'Key', 'Text #', 'Key #', dir > 0 ? 'P+K mod 26' : 'C−K mod 26', 'Out'],
+        (ch, i) => {
+          const kc = K[i % K.length];
+          const x = ALPHA.indexOf(ch);
+          const y = ALPHA.indexOf(kc);
+          const z = mod(x + dir * y);
+          return {
+            c: [ch, kc, x, y, z, ALPHA[z]],
+            m: `${ch}(${x}) ${dir > 0 ? '+' : '−'} ${kc}(${y}) = ${z} mod 26 → ${ALPHA[z]}`,
+            o: ALPHA[z]
+          };
+        },
+        { m: introMsg }
+      );
+    }
+
+    function monoalphabetic(text, key, dir) {
+      const K = lettersOnly(key);
+      if (K.length !== 26 || new Set(K).size !== 26) {
+        fail(`Substitution alphabet needs exactly 26 unique letters (got ${K.length}, ${new Set(K).size} unique).`);
+      }
+      const from = dir > 0 ? ALPHA : K;
+      const to = dir > 0 ? K : ALPHA;
+
+      return perLetter(
+        text,
+        ['In', 'Out'],
+        ch => {
+          const o = to[from.indexOf(ch)];
+          return { c: [ch, o], m: `${ch} → ${o}`, o };
+        },
+        {
+          m: dir > 0 ? 'Substitution table (plain → cipher)' : 'Reverse table (cipher → plain): the mapping is inverted',
+          g: [['In', ...from], ['Out', ...to]],
+          h: []
+        }
+      );
+    }
+
+    function affineKey(key) {
+      const [a, b] = key.trim().split(/[,\s]+/).map(Number);
+      if (!Number.isInteger(a) || !Number.isInteger(b)) {
+        fail('Key must be two integers: a,b (for example 5,8).');
+      }
+      if (gcd(a, 26) !== 1) {
+        fail(`a = ${a} is invalid: gcd(${a}, 26) = ${gcd(a, 26)}, so a has no inverse mod 26. Valid a: 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25.`);
+      }
+      return [mod(a), mod(b)];
+    }
+
+    function affine(text, key, dir) {
+      const [a, b] = affineKey(key);
+      const ai = modInv(a);
+      return perLetter(
+        text,
+        ['Letter', 'x / y', 'Calculation', 'Out'],
+        ch => {
+          const x = ALPHA.indexOf(ch);
+          const y = dir > 0 ? mod(a * x + b) : mod(ai * (x - b));
+          return {
+            c: [ch, x, y, ALPHA[y]],
+            m: dir > 0
+              ? `${ch}=${x}: (${a}·${x} + ${b}) mod 26 = ${y} → ${ALPHA[y]}`
+              : `${ch}=${x}: ${ai}·(${x} − ${b}) mod 26 = ${y} → ${ALPHA[y]}`,
+            o: ALPHA[y]
+          };
+        },
+        {
+          m: dir > 0
+            ? `E(x) = (${a}x + ${b}) mod 26`
+            : `a⁻¹ = ${ai} because ${a}·${ai} mod 26 = 1. D(y) = ${ai}(y − ${b}) mod 26`
+        }
+      );
+    }
+
+    function playfair(text, key, dir) {
+      if (!lettersOnly(key)) fail('Keyword must contain at least one letter.');
+      const seq = [...new Set(lettersOnly(key).replace(/J/g, 'I') + ALPHA.replace('J', ''))];
+      const matrix = [0, 1, 2, 3, 4].map(r => seq.slice(r * 5, r * 5 + 5));
+      const pos = c => [(seq.indexOf(c) / 5) | 0, seq.indexOf(c) % 5];
+      const tx = lettersOnly(text).replace(/J/g, 'I');
+      if (!tx) fail('Enter at least one letter.');
+
+      const pairs = [];
+      if (dir > 0) {
+        for (let i = 0; i < tx.length; ) {
+          const a = tx[i];
+          let b = tx[i + 1];
+          if (b === undefined || a === b) {
+            b = 'X';
+            i++;
+          } else {
+            i += 2;
+          }
+          pairs.push(a + b);
+        }
+      } else {
+        if (tx.length % 2) fail('Ciphertext needs an even number of letters.');
+        for (let i = 0; i < tx.length; i += 2) pairs.push(tx.slice(i, i + 2));
+      }
+
+      const steps = [{
+        g: matrix,
+        h: [],
+        m: `5×5 matrix from the keyword (duplicates dropped, I and J share a cell). ${
+          dir > 0 ? 'Digraphs (X = filler for doubled letters or an odd end): ' : 'Ciphertext digraphs: '
+        }${pairs.join(' ')}`
+      }];
+
+      let out = '';
+      const shift = dir > 0 ? 1 : 4;
+      pairs.forEach(pair => {
+        const [r1, c1] = pos(pair[0]);
+        const [r2, c2] = pos(pair[1]);
+        let a, b, rule;
+        if (r1 === r2) {
+          a = matrix[r1][(c1 + shift) % 5];
+          b = matrix[r2][(c2 + shift) % 5];
+          rule = 'same row → shift ' + (dir > 0 ? 'right' : 'left');
+        } else if (c1 === c2) {
+          a = matrix[(r1 + shift) % 5][c1];
+          b = matrix[(r2 + shift) % 5][c2];
+          rule = 'same column → shift ' + (dir > 0 ? 'down' : 'up');
+        } else {
+          a = matrix[r1][c2];
+          b = matrix[r2][c1];
+          rule = 'rectangle → swap corners';
+        }
+        out += a + b;
+        steps.push({
+          g: matrix,
+          h: [`${r1},${c1}`, `${r2},${c2}`],
+          m: `${pair}: (row ${r1 + 1}, col ${c1 + 1}) & (row ${r2 + 1}, col ${c2 + 1}) — ${rule} → ${a + b}`
+        });
+      });
+
+      const cleaned = out.replace(/(.)X(?=\1)/g, '$1').replace(/X$/, '');
+      return {
+        out,
+        steps,
+        norm: dir > 0 ? pairs.join('') : undefined,
+        note: dir > 0 ? '' : `Filler X is ambiguous. Removing X between doubled letters and at the end gives “${cleaned}” — a guess, since a genuine X can’t be told apart.`
+      };
+    }
+
+    function railFence(text, key, dir) {
+      const R = +key;
+      const s = lettersOnly(text);
+      const n = s.length;
+      if (!n) fail('Enter at least one letter.');
+      if (!Number.isInteger(R) || R < 2 || R > Math.max(2, n)) {
+        fail(`Rails must be an integer from 2 to ${Math.max(2, n)}.`);
+      }
+
+      const period = 2 * (R - 1);
+      const railOf = [...Array(n)].map((_, i) => {
+        const m = i % period;
+        return m < R ? m : period - m;
+      });
+      const G = [...Array(R)].map(() => Array(n).fill(''));
+      const snap = hl => ({ g: G.map((r, i) => [`Rail ${i + 1}`, ...r]), h: hl });
+      const steps = [];
+      let out = '';
+
+      if (dir > 0) {
+        s.split('').forEach((c, i) => {
+          G[railOf[i]][i] = c;
+          steps.push({ ...snap([`${railOf[i]},${i + 1}`]), m: `“${c}” goes on rail ${railOf[i] + 1}, column ${i + 1}` });
+        });
+        out = G.map(r => r.join('')).join('');
+        steps.push({ ...snap([]), m: 'Read the rails top to bottom: ' + out });
+      } else {
+        railOf.forEach((r, i) => { G[r][i] = '·'; });
+        steps.push({ ...snap([]), m: 'Zigzag positions rebuilt from the rail count (· = occupied cell).' });
+        let q = 0;
+        for (let r = 0; r < R; r++) {
+          const hl = [];
+          railOf.forEach((x, i) => {
+            if (x === r) {
+              G[r][i] = s[q++];
+              hl.push(`${r},${i + 1}`);
+            }
+          });
+          steps.push({ ...snap(hl), m: `Fill rail ${r + 1} with the next ${hl.length} ciphertext letters` });
+        }
+        out = railOf.map((r, i) => G[r][i]).join('');
+        steps.push({ ...snap([]), m: 'Follow the zigzag to read the plaintext: ' + out });
+      }
+
+      return { out, steps, norm: s, grid: snap([]).g };
+    }
+
+    function rowTransposition(text, key, dir) {
+      const words = key.trim().split(/[\s,]+/);
+      const K = (words.length > 1 ? words : [...key.trim()]).map(Number);
+      const n = K.length;
+      if (n < 2 || [...K].sort((a, b) => a - b).some((v, i) => v !== i + 1)) {
+        fail('Key must be a permutation of 1…n with n ≥ 2, such as 3 1 4 2 or 3142.');
+      }
+
+      let s = lettersOnly(text);
+      if (!s) fail('Enter at least one letter.');
+      s = padOrCheck(s, n, dir, `Ciphertext length ${s.length} is not a multiple of the key length ${n}.`);
+
+      const R = s.length / n;
+      const ord = K.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+      const G = [...Array(R)].map(() => Array(n).fill(''));
+      const header = K.map(String);
+      const snap = hl => ({ g: [header, ...G.map(r => [...r])], h: hl });
+      const steps = [];
+      let out = '';
+
+      if (dir > 0) {
+        s.split('').forEach((c, i) => { G[(i / n) | 0][i % n] = c; });
+        steps.push({ ...snap([]), m: `Plaintext written row by row under the key ${K.join(' ')} (padded with X to ${R * n} letters).` });
+        ord.forEach((c, j) => {
+          const col = G.map(r => r[c]).join('');
+          out += col;
+          steps.push({
+            ...snap(G.map((_, r) => `${r + 1},${c}`)),
+            m: `Read the column labelled ${j + 1} (column ${c + 1}): ${col} → ciphertext so far ${out}`
+          });
+        });
+      } else {
+        steps.push({ ...snap([]), m: `Ciphertext cut into ${n} chunks of ${R}; the key ${K.join(' ')} says which column each chunk fills.` });
+        ord.forEach((c, j) => {
+          const chunk = s.slice(j * R, j * R + R);
+          for (let r = 0; r < R; r++) G[r][c] = chunk[r];
+          steps.push({
+            ...snap(G.map((_, r) => `${r + 1},${c}`)),
+            m: `Chunk ${j + 1} (${chunk}) → column ${c + 1}`
+          });
+        });
+        out = G.map(r => r.join('')).join('');
+        steps.push({ ...snap([]), m: 'Reading rows left to right restores the plaintext (trailing X may be padding).' });
+      }
+
+      return { out, steps, norm: s };
+    }
+
+    function det(M) {
+      const n = M.length;
+      if (n === 1) return M[0][0];
+      if (n === 2) return M[0][0] * M[1][1] - M[0][1] * M[1][0];
+      return M[0].reduce((sum, val, j) => {
+        const sub = M.slice(1).map(r => r.filter((_, c) => c !== j));
+        return sum + (j % 2 ? -1 : 1) * val * det(sub);
+      }, 0);
+    }
+
+    function hillKey(key) {
+      const vals = /^[A-Za-z\s]+$/.test(key)
+        ? [...lettersOnly(key)].map(c => ALPHA.indexOf(c))
+        : key.trim().split(/[\s,]+/).map(Number);
+      const n = Math.sqrt(vals.length);
+      if (![2, 3].includes(n) || vals.some(x => !Number.isInteger(x))) {
+        fail('Key needs 4 values (2×2) or 9 values (3×3): numbers like 3 3 2 5, or letters like GYBN.');
+      }
+
+      const M = [...Array(n)].map((_, i) => vals.slice(i * n, i * n + n).map(x => mod(x)));
+      const D = mod(det(M));
+      if (gcd(D, 26) !== 1) {
+        fail(`Key matrix is not invertible mod 26: det = ${D}, gcd(${D}, 26) = ${gcd(D, 26)} ≠ 1.`);
+      }
+
+      const di = modInv(D);
+      const adj = M.map((_, i) =>
+        M.map((_, j) =>
+          mod((-1) ** (i + j) * det(M.filter((_, r) => r !== j).map(r => r.filter((_, c) => c !== i))))
+        )
+      );
+      return { M, D, di, I: adj.map(r => r.map(x => mod(di * x))) };
+    }
+
+    function hill(text, key, dir) {
+      const { M, D, di, I } = hillKey(key);
+      const n = M.length;
+      const Q = dir > 0 ? M : I;
+
+      let s = lettersOnly(text);
+      if (!s) fail('Enter at least one letter.');
+      s = padOrCheck(s, n, dir, `Ciphertext length must be a multiple of ${n}.`);
+
+      const steps = [{
+        g: Q.map(r => [...r]),
+        h: [],
+        m: dir > 0
+          ? `Key matrix K. det(K) = ${D}, gcd(${D}, 26) = 1 → invertible mod 26. Blocks of ${n} letters (incomplete last block padded with X).`
+          : `Inverse matrix K⁻¹ = ${di}·adj(K) mod 26, using det⁻¹ = ${di}.`
+      }];
+
+      let out = '';
+      for (let b = 0; b < s.length; b += n) {
+        const vec = [...s.slice(b, b + n)].map(c => ALPHA.indexOf(c));
+        const res = Q.map(r => mod(r.reduce((acc, x, j) => acc + x * vec[j], 0)));
+        const blockOut = res.map(x => ALPHA[x]).join('');
+        out += blockOut;
+        steps.push({
+          g: Q.map((r, i) => [...r, '×', vec[i], '=', res[i], ALPHA[res[i]]]),
+          h: Q.map((_, i) => `${i},${n + 3}`),
+          m: `Block ${s.slice(b, b + n)} = [${vec}]. ${dir > 0 ? 'K' : 'K⁻¹'}·v mod 26 = [${res}] → ${blockOut}`
+        });
+      }
+
+      return { out, steps, norm: s };
+    }
+
+    const ALG = {
+      playfair: {
+        name: 'Playfair',
+        cat: 'Substitution',
+        desc: 'Encrypts pairs of letters using a 5×5 grid built from a keyword.',
+        smp: 'MONARCHY',
+        bad: '',
+        prep: 'Letters only, J becomes I, doubled letters in a pair are split with X, odd length is padded with X.',
+        why: 'Decryption applies the inverse rules: same row → left, same column → up, rectangle → same swap. Filler X is then removed by judgement.',
+        enc: (p, k) => playfair(p, k, 1),
+        dec: (c, k) => playfair(c, k, -1),
+        rnd: () => shuffle(ALPHA.replace('J', '')).slice(0, 8)
+      },
+      vigenere: {
+        name: 'Vigenère',
+        cat: 'Substitution',
+        desc: 'A repeating keyword selects a different Caesar shift for each letter.',
+        smp: 'LEMON',
+        bad: '',
+        prep: 'Uppercased. Only letters are shifted; spaces and punctuation stay in place and don’t advance the key.',
+        why: 'Subtracting the same key letter that was added gives P = (C − K) mod 26.',
+        enc: (p, k) => ({ ...vigenere(p, k, 1), norm: p.toUpperCase() }),
+        dec: (c, k) => vigenere(c, k, -1),
+        rnd: () => shuffle(ALPHA).slice(0, 5)
+      },
+      monoalphabetic: {
+        name: 'Monoalphabetic',
+        cat: 'Substitution',
+        desc: 'Every plaintext letter maps to one fixed cipher letter via a scrambled alphabet.',
+        smp: 'QWERTYUIOPASDFGHJKLZXCVBNM',
+        bad: 'ABC',
+        prep: 'Uppercased. Letters are substituted; non-letters are preserved.',
+        why: 'The reverse table sends each cipher letter back to its plain letter — correct only if the table is identical.',
+        enc: (p, k) => ({ ...monoalphabetic(p, k, 1), norm: p.toUpperCase() }),
+        dec: (c, k) => monoalphabetic(c, k, -1),
+        rnd: () => shuffle(ALPHA)
+      },
+      vernam: {
+        name: 'Vernam',
+        cat: 'Substitution',
+        desc: 'Adds a key letter to each message letter. Modulo-26 educational mode.',
+        bad: 'AB',
+        prep: 'Letters only (spaces and punctuation removed). Key length must equal message length.',
+        why: 'P = (C − K) mod 26 — each key letter is subtracted once. A reused or non-random key breaks the one-time-pad guarantee.',
+        enc: (p, k) => ({ ...vigenere(lettersOnly(p), k, 1, true), norm: lettersOnly(p) }),
+        dec: (c, k) => vigenere(lettersOnly(c), k, -1, true),
+        rnd: p => {
+          const len = lettersOnly(p).length;
+          if (!len) fail('Enter plaintext first: the key must be as long as the message.');
+          return [...Array(len)].map(() => ALPHA[randInt(26)]).join('');
+        }
+      },
+      hill: {
+        name: 'Hill',
+        cat: 'Substitution',
+        desc: 'Multiplies blocks of letters by an invertible key matrix modulo 26.',
+        smp: '3 3 2 5',
+        bad: '2 4 6 8',
+        prep: 'Letters only; the last block is padded with X.',
+        why: 'K⁻¹·(K·P) = P (mod 26) because K·K⁻¹ = I (mod 26).',
+        enc: (p, k) => hill(p, k, 1),
+        dec: (c, k) => hill(c, k, -1),
+        rnd: () => {
+          for (;;) {
+            const m = [0, 0, 0, 0].map(() => randInt(26));
+            if (gcd(mod(m[0] * m[3] - m[1] * m[2]), 26) === 1) return m.join(' ');
+          }
+        }
+      },
+      affine: {
+        name: 'Affine',
+        cat: 'Substitution',
+        desc: 'Each letter x becomes (ax + b) mod 26.',
+        smp: '5,8',
+        bad: '2,3',
+        prep: 'Uppercased. Letters are mapped to 0–25; non-letters are preserved.',
+        why: 'a⁻¹(ax + b − b) = x (mod 26), because a·a⁻¹ ≡ 1 (mod 26).',
+        enc: (p, k) => ({ ...affine(p, k, 1), norm: p.toUpperCase() }),
+        dec: (c, k) => affine(c, k, -1),
+        rnd: () => `${VALID_A[randInt(12)]},${randInt(26)}`
+      },
+      railfence: {
+        name: 'Rail Fence',
+        cat: 'Transposition',
+        desc: 'Writes the message in a zigzag over several rails, then reads the rails in order.',
+        smp: '3',
+        bad: '1',
+        prep: 'Letters only; spaces and punctuation removed.',
+        why: 'The same zigzag positions are re-derived from the rail count, so every letter returns to its original place.',
+        enc: (p, k) => railFence(p, k, 1),
+        dec: (c, k) => railFence(c, k, -1),
+        rnd: p => String(2 + randInt(Math.max(1, Math.min(4, lettersOnly(p).length - 1))))
+      },
+      rowtransposition: {
+        name: 'Row Transposition',
+        cat: 'Transposition',
+        desc: 'Writes the message in rows, then reads the columns in the order given by a key.',
+        smp: '3 1 4 2',
+        bad: '1 1 3',
+        prep: 'Letters only; the last row is padded with X.',
+        why: 'The same column order puts each column back where it was, so rows read left to right restore the text.',
+        enc: (p, k) => rowTransposition(p, k, 1),
+        dec: (c, k) => rowTransposition(c, k, -1),
+        rnd: () => [...shuffle('123456'.slice(0, 3 + randInt(4)))].join(' ')
+      }
+    };
+
+    /* ---------- state, stepper, helpers ---------- */
+    const S = {
+      algo: null,
+      plain: 'Attack at dawn',
+      key: '',
+      res: null,
+      cipher: '',
+      wire: '',
+      stage: 0,
+      tamper: false,
+      scen: 'known',
+      hyp: null,
+      step: 0
+    };
+    let view = 'home';
+    const cleanup = [];
+
+    function cleanupTimer() {
+      const timer = { t: null };
+      cleanup.push(() => clearInterval(timer.t));
+      return timer;
+    }
+
+    function stepper(host, steps, finalMsg, showControls = true) {
+      const all = [...steps, { g: steps[steps.length - 1].g, h: [], m: finalMsg }];
+      let i = 0;
+      const tm = showControls ? cleanupTimer() : null;
+      const body = h('div');
+      const cnt = h('span', { class: 'mut' });
+
+      const stop = () => {
+        if (!tm) return;
+        clearInterval(tm.t);
+        tm.t = null;
+        playBtn.textContent = '▶ Play';
+      };
+
+      const draw = () => {
+        const s = all[i];
+        body.replaceChildren(h('div', { class: 'msg' }, s.m), s.g ? grid(s.g, s.h) : '');
+        cnt.textContent = `Step ${i + 1} of ${all.length}`;
+      };
+
+      const stepTo = n => {
+        i = Math.max(0, Math.min(all.length - 1, n));
+        draw();
+      };
+
+      const playBtn = showControls
+        ? h('button', {
+            class: 'btn',
+            onclick: () => {
+              if (tm.t) return stop();
+              if (i >= all.length - 1) stepTo(0);
+              playBtn.textContent = '⏸ Pause';
+              tm.t = setInterval(() => (i >= all.length - 1 ? stop() : stepTo(i + 1)), 900);
+            }
+          }, '▶ Play')
+        : null;
+
+      host.replaceChildren(
+        h('div', { class: 'row' },
+          h('button', { class: 'btn', onclick: () => { stop(); stepTo(i - 1); } }, '◀ Previous'),
+          h('button', { class: 'btn', onclick: () => { stop(); stepTo(i + 1); } }, 'Next ▶'),
+          playBtn,
+          showControls ? h('button', { class: 'btn', onclick: () => { stop(); stepTo(0); } }, '↺ Reset') : null,
+          cnt
+        ),
+        body
+      );
+      draw();
+    }
+
+    const go = v => {
+      const idx = NAV.findIndex(([id]) => id === v);
+      S.step = Math.max(S.step, idx);
+      view = v;
+      render();
+      scrollTo(0, 0);
+    };
+    const p = t => h('p', { class: 'mut' }, t);
+    const need = () => h('div', { class: 'pn' },
+      h('h2', {}, S.algo ? 'Encrypt a message first' : 'Choose a cipher first'),
+      p('This step uses the message John encrypts in the Channel workspace.'),
+      h('button', { class: 'btn pri', onclick: () => go(S.algo ? 'chan' : 'home') }, S.algo ? 'Open Channel' : 'Browse ciphers')
+    );
+
+    /* ---------- views ---------- */
+    function home() {
+      return h('div', {},
+        h('h1', {}, 'Explore the World of Classical Cryptography'),
+        h('div', { class: 'cards', id: 'cards' }, Object.entries(ALG).map(([id, a]) =>
+          h('div', { class: 'card' },
+            h('h3', {}, a.name),
+            h('span', { class: 'chip' }, a.cat),
+            h('div', {}, a.desc),
+            h('button', {
+              class: 'btn pri',
+              onclick: () => {
+                S.algo = id;
+                S.res = null;
+                S.step = 1;
+                if (a.smp) {
+                  S.key = a.smp;
+                } else {
+                  S.key = '';
+                  try { S.key = a.rnd(S.plain); } catch {}
+                }
+                go('chan');
+              }
+            }, 'Explore Cipher')
+          )
+        ))
+      );
+    }
+
+    function chan() {
+      const a = ALG[S.algo];
+      if (!a) return need();
+
+      const pl = h('textarea', { rows: 3, value: S.plain, placeholder: 'Plaintext' });
+      const ky = h('input', { value: S.key, placeholder: a.hint, autocomplete: 'off', spellcheck: false });
+      const er = h('div', { class: 'err' });
+      const proc = h('div', {}, p('Press Encrypt to see each operation.'));
+      const res = h('div', {});
+      const channelHost = h('div', { style: 'margin-top:24px' });
+      const receiverHost = h('div', { style: 'margin-top:24px' });
+      let syncAymanWire = () => {};
+
+      function renderChannelAndReceiver() {
+        if (!S.res) {
+          channelHost.replaceChildren();
+          receiverHost.replaceChildren();
+          syncAymanWire = () => {};
+          return;
+        }
+
+        /* ---- Communication channel ---- */
+        const stages = [
+          'John has the plaintext',
+          'John encrypts with the shared secret key',
+          'Ciphertext enters the public channel',
+          'Badr intercepts a copy of the ciphertext',
+          'Badr forwards — or tampers with — the message',
+          'Ciphertext arrives at Ayman',
+          'Ayman decrypts with the key from the secure channel',
+          'Ayman recovers the plaintext'
+        ];
+        const pos = [12, 12, 31, 50, 50, 69, 88, 88];
+
+        const pkt = h('div', { class: 'pkt' });
+        const nJ = h('div', { class: 'node' }, h('b', {}, 'John (sender)'), h('br'), h('small', {}, 'knows plaintext, algorithm, key'));
+        const nBa = h('div', { class: 'node' }, h('b', {}, 'Badr (interceptor)'), h('br'), h('small', {}, 'sees only ciphertext'));
+        const nAy = h('div', { class: 'node' }, h('b', {}, 'Ayman (receiver)'), h('br'), h('small', {}, 'knows the key via a secure channel'));
+        const info = h('div', { class: 'pn' });
+        const cnt = h('b', {});
+        const tm = cleanupTimer();
+
+        function drawChannel() {
+          const i = S.stage;
+          pkt.style.left = pos[i] + '%';
+          pkt.textContent = i < 1 ? 'plaintext' : i < 2 ? 'encrypting…' : i < 6 ? S.wire.slice(0, 14) : 'ciphertext';
+          nJ.classList.toggle('on', i < 2);
+          nBa.classList.toggle('on', i === 3 || i === 4);
+          nAy.classList.toggle('on', i > 4);
+          cnt.textContent = `Stage ${i + 1} of 8: ${stages[i]}`;
+
+          const c = [];
+          if (i === 0) c.push(h('p', {}, 'Plaintext: ', h('code', {}, S.plain)));
+          if (i === 1) c.push(h('p', {}, 'Algorithm: ', a.name, ' · Ciphertext: ', h('code', {}, S.cipher)), p('The key stays with John (and Ayman) — it is not on the wire.'));
+          if (i === 2) c.push(h('p', {}, 'On the wire: ', h('code', {}, S.cipher), ' (only the ciphertext).'));
+          if (i === 3) {
+            c.push(
+              h('p', {}, 'Badr copies: ', h('code', {}, S.cipher)),
+              p('This is passive interception (eavesdropping): Badr reads but doesn’t change anything. He knows no key.'),
+              h('button', { class: 'btn pri', onclick: () => go('badr') }, 'Open Badr’s lab')
+            );
+          }
+          if (i === 4) {
+            const t = h('input', {
+              value: S.wire,
+              disabled: !S.tamper,
+              oninput: e => {
+                S.wire = e.target.value;
+                syncAymanWire();
+              }
+            });
+            const cb = h('input', {
+              type: 'checkbox',
+              checked: S.tamper,
+              style: 'width:auto',
+              onchange: e => {
+                S.tamper = e.target.checked;
+                t.disabled = !S.tamper;
+                S.wire = S.tamper
+                  ? S.cipher.replace(/[A-Z]/, x => ALPHA[(ALPHA.indexOf(x) + 1) % 26])
+                  : S.cipher;
+                t.value = S.wire;
+                syncAymanWire();
+              }
+            });
+            c.push(
+              h('label', {}, cb, ' Badr tampers with the ciphertext (active attack — optional demo)'),
+              t,
+              p('Default: Badr forwards unchanged. Tampering turns passive eavesdropping into an active man-in-the-middle attack. Classical ciphers offer no integrity or authentication, so Ayman can’t tell the message was altered.')
+            );
+          }
+          if (i === 5) {
+            c.push(
+              h('p', {}, 'Ayman receives: ', h('code', {}, S.wire)),
+              S.wire !== S.cipher ? p('⚠ This differs from what John sent.') : ''
+            );
+          }
+          if (i > 5) {
+            let o;
+            try { o = a.dec(S.wire, S.key).out; }
+            catch (e) { o = '(error: ' + e.message + ')'; }
+            c.push(
+              h('p', {}, i === 6 ? 'Decrypting with the shared key…' : 'Recovered: ', i === 7 ? h('code', {}, o) : ''),
+              i === 7 ? h('div', { class: 'row' },
+                h('b', { class: o === S.res.norm ? 'ok' : 'err' },
+                  o === S.res.norm ? '✔ Matches John’s message' : '✘ Does not match — the ciphertext was altered or the key is wrong'
+                ),
+                h('button', { class: 'btn pri', onclick: () => receiverHost.scrollIntoView({ behavior: 'smooth' }) }, 'Open Ayman’s workspace')
+              ) : ''
+            );
+          }
+          info.replaceChildren(...c);
+        }
+
+        function stopP() {
+          clearInterval(tm.t);
+          tm.t = null;
+          pp.textContent = '▶ Play';
+        }
+
+        function tick() {
+          if (S.stage >= 7) return stopP();
+          S.stage++;
+          drawChannel();
+          if (S.stage === 3 || S.stage === 4) stopP();
+        }
+
+        const pp = h('button', {
+          class: 'btn',
+          onclick: () => {
+            if (tm.t) return stopP();
+            if (S.stage >= 7) { S.stage = 0; drawChannel(); }
+            pp.textContent = '⏸ Pause';
+            tm.t = setInterval(tick, 2000);
+          }
+        }, '▶ Play');
+
+        const move = d => () => {
+          stopP();
+          S.stage = Math.max(0, Math.min(7, S.stage + d));
+          drawChannel();
+        };
+
+        drawChannel();
+        channelHost.replaceChildren(
+          h('h2', {}, 'Communication channel'),
+          p('John → public channel → Ayman, with Badr on the line. Play pauses automatically when Badr gets the message.'),
+          h('div', { class: 'flow' }, h('div', { class: 'wire' }), pkt, nJ, nBa, nAy),
+          h('div', { class: 'row' },
+            h('button', { class: 'btn', onclick: move(-1) }, '◀ Previous'),
+            pp,
+            h('button', { class: 'btn', onclick: move(1) }, 'Next ▶'),
+            h('button', { class: 'btn', onclick: () => { stopP(); S.stage = 0; drawChannel(); } }, '↺ Reset'),
+            cnt
+          ),
+          info
+        );
+
+        /* ---- Receiver — Ayman ---- */
+        const aymanWireCode = h('code', {}, S.wire);
+        const aymanWireMsg = p(S.wire !== S.cipher ? '⚠ This ciphertext was modified in transit.' : 'The ciphertext arrived unchanged.');
+        syncAymanWire = () => {
+          aymanWireCode.textContent = S.wire;
+          aymanWireMsg.textContent = S.wire !== S.cipher ? '⚠ This ciphertext was modified in transit.' : 'The ciphertext arrived unchanged.';
+        };
+
+        const aymanKy = h('input', { placeholder: 'Secret key from John', autocomplete: 'off', spellcheck: false });
+        const aymanEr = h('div', { class: 'err' });
+        const aymanProc = h('div');
+        const aymanRes = h('div');
+
+        receiverHost.replaceChildren(
+          h('h2', {}, 'Receiver — Ayman’s decryption'),
+          h('div', { class: 'pn' },
+            h('p', {}, 'Received ciphertext: ', aymanWireCode),
+            h('p', {}, 'Algorithm: ', h('b', {}, a.name)),
+            aymanWireMsg,
+            aymanKy,
+            aymanEr,
+            h('div', { class: 'row' },
+              h('button', { class: 'btn', onclick: () => { aymanKy.value = S.key; } }, 'Receive key via secure channel'),
+              h('button', {
+                class: 'btn pri',
+                onclick: () => {
+                  aymanEr.textContent = '';
+                  try {
+                    const r = a.dec(S.wire, aymanKy.value);
+                    const ok = r.out === S.res.norm;
+                    stepper(aymanProc, r.steps, 'Recovered text: ' + r.out);
+                    aymanRes.replaceChildren(
+                      h('div', { class: 'pn' },
+                        h('p', {}, 'Original plaintext: ', h('code', {}, S.plain)),
+                        h('p', {}, 'Expected after preprocessing: ', h('code', {}, S.res.norm)),
+                        h('p', {}, 'Decrypted: ', h('code', {}, r.out)),
+                        h('h3', { class: ok ? 'ok' : 'err' },
+                          ok ? '✔ Success — the decrypted text matches' : '✘ Failure — the decrypted text does not match'
+                        ),
+                        p(ok
+                          ? a.why
+                          : (S.wire !== S.cipher
+                            ? 'The ciphertext was altered, so the inverse operations yield different text. Ayman gets no warning.'
+                            : 'A wrong key gives different inverse operations (different shifts, matrices, tables or orders), so the output is valid-looking but wrong text.')
+                        ),
+                        r.note ? p(r.note) : ''
+                      )
+                    );
+                  } catch (e) {
+                    aymanEr.textContent = '⚠ ' + e.message;
+                  }
+                }
+              }, 'Decrypt')
+            )
+          ),
+          h('div', { class: 'pn', style: 'margin-top:14px' }, aymanProc),
+          aymanRes
+        );
+      }
+
+      const showSender = () => {
+        const r = S.res;
+        proc.replaceChildren(
+          p('Preprocessing: ' + a.prep),
+          h('p', {}, 'Original: ', h('code', {}, S.plain), ' → normalized: ', h('code', {}, r.norm)),
+          h('div')
+        );
+        stepper(proc.lastChild, r.steps, 'Final ciphertext: ' + r.out, false);
+
+        const cp = h('button', {
+          class: 'btn',
+          onclick: () => {
+            navigator.clipboard?.writeText(S.cipher);
+            cp.textContent = 'Copied ✓';
+          }
+        }, 'Copy ciphertext');
+
+        res.replaceChildren(
+          h('p', {}, 'Plaintext: ', h('code', {}, S.plain)),
+          h('p', {}, 'Key: ', h('code', {}, S.key)),
+          h('p', {}, 'Ciphertext: ', h('code', {}, r.out)),
+          h('p', { class: 'ok' }, '✔ Encryption complete'),
+          p('In this symmetric simulation the key is a secret shared by John and Ayman in advance. It is never part of the message on the public channel.'),
+          h('div', { class: 'row' },
+            cp,
+            h('button', { class: 'btn pri', onclick: () => channelHost.scrollIntoView({ behavior: 'smooth' }) }, 'Send through the channel')
+          )
+        );
+      };
+
+      if (S.res) {
+        showSender();
+        renderChannelAndReceiver();
+      }
+
+      return h('div', {},
+        h('h1', {}, a.name + ' cipher'),
+        h('span', { class: 'chip' }, a.cat),
+        p(`${a.desc} ${a.fact}`),
+        h('div', { class: 'g3' },
+          h('div', { class: 'pn' },
+            h('h3', {}, 'A. Sender — John'),
+            h('label', {}, 'Plaintext', pl),
+            h('label', {}, 'Key', ky),
+            er,
+            h('div', { class: 'row' },
+              h('button', {
+                class: 'btn',
+                onclick: () => {
+                  er.textContent = '';
+                  try { ky.value = a.rnd(pl.value); }
+                  catch (e) { er.textContent = '⚠ ' + e.message; }
+                }
+              }, 'Random key'),
+              h('button', {
+                class: 'btn pri',
+                onclick: () => {
+                  er.textContent = '';
+                  S.plain = pl.value;
+                  S.key = ky.value;
+                  try {
+                    if (!lettersOnly(S.plain)) fail('Enter a plaintext containing at least one letter A–Z.');
+                    const r = a.enc(S.plain, S.key);
+                    S.res = r;
+                    S.cipher = S.wire = r.out;
+                    S.stage = 0;
+                    S.tamper = false;
+                    S.step = Math.max(S.step, 2);
+                    updateNav();
+                    showSender();
+                    renderChannelAndReceiver();
+                  } catch (e) {
+                    er.textContent = '⚠ ' + e.message;
+                  }
+                }
+              }, 'Encrypt'),
+              h('button', {
+                class: 'btn',
+                onclick: () => {
+                  pl.value = ky.value = '';
+                  S.res = null;
+                  S.step = 1;
+                  updateNav();
+                  er.textContent = '';
+                  proc.replaceChildren();
+                  res.replaceChildren();
+                  renderChannelAndReceiver();
+                }
+              }, 'Clear')
+            )
+          ),
+          h('div', { class: 'pn' }, h('h3', {}, 'B. Encryption process'), proc),
+          h('div', { class: 'pn' }, h('h3', {}, 'C. Encryption result'), res)
+        ),
+        channelHost,
+        receiverHost
+      );
+    }
+
+    /* ---------- Badr: genuine analysis of the captured ciphertext ---------- */
+    const EN = [8.2, 1.5, 2.8, 4.3, 12.7, 2.2, 2, 6.1, 7, .15, .77, 4, 2.4, 6.7, 7.5, 1.9, .1, 6, 6.3, 9.1, 2.8, 1, 2.4, .15, 2, .07];
+
+    const freq = s => {
+      const f = Array(26).fill(0);
+      for (const c of lettersOnly(s)) f[ALPHA.indexOf(c)]++;
+      return f;
+    };
+
+    const chiFreq = (f, n, shift = 0) => {
+      let x = 0;
+      for (let i = 0; i < 26; i++) {
+        const expected = EN[i] * n / 100;
+        x += (f[(i + shift) % 26] - expected) ** 2 / expected;
+      }
+      return x;
+    };
+
+    const chi = t => chiFreq(freq(t), lettersOnly(t).length || 1);
+
+    const ic = t => {
+      const f = freq(t);
+      const n = lettersOnly(t).length;
+      return n < 2 ? 0 : f.reduce((a, o) => a + o * (o - 1), 0) / (n * (n - 1));
+    };
+
+    const chart = f => {
+      const n = f.reduce((a, b) => a + b, 0) || 1;
+      const mx = Math.max(...f.map(x => x / n * 100), ...EN);
+      return h('div', { class: 'chart' }, f.map((v, i) =>
+        h('div', { class: 'col' },
+          h('div', { class: 'bars' },
+            h('i', { class: 'b c', title: `${ALPHA[i]}: ${(v / n * 100).toFixed(1)}%`, style: `height:${v / n * 100 / mx * 100}%` }),
+            h('i', { class: 'b e', style: `height:${EN[i] / mx * 100}%` })
+          ),
+          h('small', {}, ALPHA[i])
+        )
+      ));
+    };
+
+    const cands = (list, heading) => h('div', {},
+      p(heading + ' — candidates ranked by English-likeness (lower χ² is better). They are not guaranteed correct, and short texts make the score unreliable.'),
+      list.sort((a, b) => a.s - b.s).slice(0, 8).map(c =>
+        h('div', { class: 'cand' },
+          h('b', {}, c.l),
+          h('code', {}, c.t),
+          h('small', {}, 'χ² ' + c.s.toFixed(0)),
+          c.g ? grid(c.g) : ''
+        )
+      )
+    );
+
+    const perm = (arr, fn, cur = []) => {
+      if (!arr.length) return fn(cur);
+      arr.forEach((x, i) => perm(arr.filter((_, j) => j !== i), fn, [...cur, x]));
+    };
+
+    const digramTable = s => {
+      const counts = {};
+      for (let i = 0; i + 1 < s.length; i += 2) {
+        const d = s.slice(i, i + 2);
+        counts[d] = (counts[d] || 0) + 1;
+      }
+      const top = Object.entries(counts).sort((x, y) => y[1] - x[1]).slice(0, 10);
+      return top.length ? grid([['Digraph', ...top.map(x => x[0])], ['Count', ...top.map(x => x[1])]]) : '';
+    };
+
+    function vkey(s, m) {
+      let key = '';
+      for (let c = 0; c < m; c++) {
+        const f = Array(26).fill(0);
+        let cn = 0;
+        for (let i = c; i < s.length; i += m) {
+          f[ALPHA.indexOf(s[i])]++;
+          cn++;
+        }
+        let best = 0;
+        let bestScore = 1e9;
+        for (let sh = 0; sh < 26; sh++) {
+          const score = chiFreq(f, cn, sh);
+          if (score < bestScore) {
+            bestScore = score;
+            best = sh;
+          }
+        }
+        key += ALPHA[best];
+      }
+      return key;
+    }
+
+    function tools(id, ct) {
+      const s = lettersOnly(ct);
+      const n = s.length;
+
+      const T = {
+        affine: () => {
+          const o = [];
+          const cs = ct.slice(0, 150);
+          for (const a of VALID_A) {
+            for (let b = 0; b < 26; b++) {
+              const t = ALG.affine.dec(cs, `${a},${b}`).out;
+              o.push({ l: `a=${a}, b=${b}`, t, s: chi(t) });
+            }
+          }
+          return [
+            p(`Valid a (gcd(a,26)=1): ${VALID_A.join(', ')} → 12 × 26 = 312 keys, all tried${ct.length > 150 ? ' on the first 150 characters' : ''}.`),
+            cands(o, 'Brute force')
+          ];
+        },
+        railfence: () => {
+          const o = [];
+          for (let R = 2; R <= Math.min(12, Math.max(2, n)); R++) {
+            const r = ALG.railfence.dec(ct, String(R));
+            o.push({ l: R + ' rails', t: r.out, s: chi(r.out), g: r.grid });
+          }
+          return [
+            p('Rail counts 2…12 are tried; each attempt’s zigzag is drawn.'),
+            cands(o, 'Rail-count search')
+          ];
+        },
+        rowtransposition: () => {
+          const o = [];
+          const ns = [];
+          let cnt = 0;
+          for (let m = 2; m <= 7; m++) {
+            if (n % m === 0) {
+              ns.push(m);
+              perm([...Array(m)].map((_, i) => i + 1), q => {
+                cnt++;
+                const t = ALG.rowtransposition.dec(ct, q.join(' ')).out;
+                o.push({ l: 'key ' + q.join(' '), t, s: chi(t) });
+              });
+            }
+          }
+          return [
+            p(ns.length
+              ? `Key lengths ≤ 7 that divide ${n}: ${ns.join(', ')}. ${cnt} column orders tested. The key length n gives n! orders — the search explodes quickly.`
+              : `Length ${n} has no divisor from 2 to 7, so this limited search (key length ≤ 7) doesn’t apply.`
+            ),
+            o.length ? cands(o, 'Column-permutation search') : ''
+          ];
+        },
+        vigenere: () => {
+          const pos = {};
+          for (let i = 0; i + 3 <= n; i++) (pos[s.substr(i, 3)] ??= []).push(i);
+          const rep = Object.entries(pos).filter(([, v]) => v.length > 1);
+          const factors = {};
+          rep.forEach(([, v]) => {
+            for (let i = 1; i < v.length; i++) {
+              for (let m = 2; m <= 12; m++) {
+                if ((v[i] - v[0]) % m === 0) factors[m] = (factors[m] || 0) + 1;
+              }
+            }
+          });
+
+          const icMeans = [];
+          for (let m = 1; m <= 12 && m <= n / 2; m++) {
+            let total = 0;
+            for (let c = 0; c < m; c++) {
+              let col = '';
+              for (let i = c; i < n; i += m) col += s[i];
+              total += ic(col);
+            }
+            icMeans.push([m, total / m]);
+          }
+
+          const out = h('div');
+          const top = [...icMeans].sort((x, y) => y[1] - x[1]).slice(0, 3);
+          return [
+            p('Why frequency analysis fails: each key letter gives a different shift, so the whole-text frequencies flatten (IC near 0.04 instead of 0.066). Splitting into columns by key length restores Caesar-like statistics.'),
+            h('p', {},
+              'Kasiski — repeated trigrams: ',
+              rep.slice(0, 6).map(([t, v]) => `${t}@${v.join(',')}`).join(' · ') || 'none found',
+              '. Distance factors: ',
+              Object.entries(factors).sort((x, y) => y[1] - x[1]).slice(0, 5).map(([m, c]) => `${m} (×${c})`).join(', ') || 'none'
+            ),
+            icMeans.length ? grid([['Key length', ...icMeans.map(x => x[0])], ['Avg column IC', ...icMeans.map(x => x[1].toFixed(3))]]) : '',
+            p('Multiples of the true length also score high. Try a candidate length:'),
+            h('div', { class: 'row' }, top.map(([m]) =>
+              h('button', {
+                class: 'btn',
+                onclick: () => {
+                  const k = vkey(s, m);
+                  out.replaceChildren(
+                    h('p', {}, 'Candidate key for length ' + m + ': ', h('code', {}, k)),
+                    h('p', {}, 'Candidate plaintext: ', h('code', {}, ALG.vigenere.dec(ct, k).out))
+                  );
+                }
+              }, 'Derive key, length ' + m)
+            )),
+            out
+          ];
+        },
+        monoalphabetic: () => {
+          const f = freq(ct);
+          const mp = {};
+          const out = h('code');
+          const upd = () => {
+            out.textContent = [...ct.toUpperCase()].map(c => (isLetter(c) ? (mp[c] || c.toLowerCase()) : c)).join('');
+          };
+          const ins = ALPHA.split('').map(c =>
+            h('label', { class: 'mi' }, c + '→', h('input', {
+              maxLength: 1,
+              oninput: e => {
+                mp[c] = e.target.value.toUpperCase();
+                upd();
+              }
+            }))
+          );
+          upd();
+          return [
+            p('Compare the blue bars (your ciphertext) with the grey bars (typical English). Substitute letters manually; unsolved letters stay lowercase.'),
+            h('div', { class: 'row' }, h('button', {
+              class: 'btn',
+              onclick: () => {
+                const ranked = [...ALPHA].sort((x, y) => f[ALPHA.indexOf(y)] - f[ALPHA.indexOf(x)]);
+                ranked.forEach((c, i) => {
+                  mp[c] = 'ETAOINSHRDLCUMWFGYPBVKJXQZ'[i];
+                  ins[ALPHA.indexOf(c)].lastChild.value = mp[c];
+                });
+                upd();
+              }
+            }, 'Fill in a frequency-rank guess')),
+            h('div', {}, ins),
+            h('p', {}, 'Candidate plaintext: ', out)
+          ];
+        },
+        playfair: () => [
+          p('Playfair substitutes pairs, so single-letter frequencies are flattened: 25 letters give 600 possible digraphs, and each plaintext letter has several possible cipher partners. Single-letter frequency analysis cannot decrypt it. Real attacks use digraph statistics and many hypotheses (hill-climbing), which this lab does not automate.'),
+          p('Most common ciphertext digraphs (aligned pairs):'),
+          digramTable(s),
+          p('Hypothesize a keyword in the box below and read the result.')
+        ],
+        hill: () => {
+          const out = h('div');
+          const kp = h('input', { placeholder: 'Known first 4 plaintext letters, e.g. HELP' });
+          return [
+            p('Hill encrypts blocks as C = K·P (mod 26). Brute force is large, but it is linear: with known plaintext/ciphertext blocks, K = C·P⁻¹ (mod 26). That works for a 2×2 key when the known plaintext blocks form an invertible matrix; simple frequency analysis does not help.'),
+            digramTable(s),
+            kp,
+            h('button', {
+              class: 'btn',
+              onclick: () => {
+                try {
+                  const q = lettersOnly(kp.value);
+                  if (q.length < 4 || n < 4) fail('Need 4 known plaintext letters and ≥ 4 ciphertext letters.');
+                  const P = [[q[0], q[2]], [q[1], q[3]]].map(r => r.map(c => ALPHA.indexOf(c)));
+                  const C = [[s[0], s[2]], [s[1], s[3]]].map(r => r.map(c => ALPHA.indexOf(c)));
+                  const { I } = hillKey(P.flat().join(' '));
+                  const K = C.map(r => [0, 1].map(j => mod(r[0] * I[0][j] + r[1] * I[1][j]))).flat().join(' ');
+                  out.replaceChildren(
+                    h('p', {}, 'Candidate key (assumes a 2×2 key): ', h('code', {}, K)),
+                    h('p', {}, 'Candidate plaintext: ', h('code', {}, ALG.hill.dec(ct, K).out))
+                  );
+                } catch (e) {
+                  out.replaceChildren(h('div', { class: 'err' }, '⚠ ' + e.message));
+                }
+              }
+            }, 'Solve K = C·P⁻¹'),
+            out
+          ];
+        },
+        vernam: () => {
+          const out = h('div');
+          const pi = h('input', { placeholder: `Any plaintext guess of ${n} letters` });
+          return [
+            p('With a truly random key as long as the message, never reused, the ciphertext gives no information about the plaintext (perfect secrecy in the one-time-pad model). Frequency analysis and brute force don’t work: every message of this length is equally consistent with some key. Reusing a key or a predictable key breaks this.'),
+            pi,
+            h('button', {
+              class: 'btn',
+              onclick: () => {
+                const q = lettersOnly(pi.value);
+                out.replaceChildren(
+                  q.length !== n
+                    ? h('div', { class: 'err' }, '⚠ Guess must have exactly ' + n + ' letters.')
+                    : h('p', {},
+                        'Key that would map this guess to the intercepted ciphertext: ',
+                        h('code', {}, [...q].map((c, i) => ALPHA[mod(ALPHA.indexOf(s[i]) - ALPHA.indexOf(c))]).join('')),
+                        ' — so any guess is “possible”.'
+                      )
+                );
+              }
+            }, 'Show the key this guess implies'),
+            out
+          ];
+        }
+      };
+
+      return T[id]();
+    }
+
+    function hyps(ct) {
+      const s = lettersOnly(ct);
+      const i = ic(ct);
+      const o = [];
+      if (/[^A-Za-z]/.test(ct)) o.push('Non-letters survive in place → Vigenère, Monoalphabetic or Affine (the others strip them).');
+      if (i >= .058) {
+        o.push(`IC ${i.toFixed(3)} is near English (0.066): consistent with Monoalphabetic/Affine or a transposition (Rail Fence, Row). Frequencies alone can’t separate substitution from transposition.`);
+      } else if (i >= .045) {
+        o.push(`IC ${i.toFixed(3)} is between English and random: ambiguous (short text, or a weak polyalphabetic).`);
+      } else {
+        o.push(`IC ${i.toFixed(3)} is low (random ≈ 0.038): suggests Vigenère/Vernam, or a digraph/block cipher (Playfair, Hill).`);
+      }
+      if (s.length % 2 === 0 && !s.includes('J')) o.push('Even length and no J: Playfair or Hill are possible.');
+      return o;
+    }
+
+    function badr() {
+      if (!S.res) return need();
+      const ct = S.cipher;
+      const s = lettersOnly(ct);
+      const known = S.scen === 'known';
+      const ea = known ? S.algo : (S.hyp || 'affine');
+      const a = ALG[ea];
+      const key = h('input', { placeholder: 'Candidate key to test' });
+      const out = h('div');
+
+      return h('div', {},
+        h('h1', {}, 'Badr’s interception lab'),
+        h('select', {
+          onchange: e => { S.scen = e.target.value; render(); }
+        },
+          h('option', { value: 'known', selected: known }, 'Known algorithm — Badr knows the cipher but not the key'),
+          h('option', { value: 'unknown', selected: !known }, 'Unknown algorithm — Badr knows neither')
+        ),
+        h('div', { class: 'g3', style: 'margin-top:14px' },
+          h('div', { class: 'pn' },
+            h('h3', {}, 'Intercepted message'),
+            h('p', {}, h('code', {}, ct)),
+            p(`${ct.length} characters · ${s.length} letters · ${new Set(s).size} distinct · IC ${ic(ct).toFixed(4)} (English ≈ 0.066, random ≈ 0.038)`),
+            h('p', {}, 'Algorithm: ', h('b', {}, known ? ALG[S.algo].name : 'unknown'), ' · Secret key: ', h('b', {}, '🔒 unknown to Badr')),
+            p('Knowing the algorithm is not the same as knowing the key.')
+          ),
+          h('div', { class: 'pn' },
+            h('h3', {}, 'Letter frequencies'),
+            chart(freq(ct)),
+            p('Blue: this ciphertext. Grey: typical English.')
+          )
+        ),
+        h('div', { class: 'pn', style: 'margin-top:14px' },
+          known ? '' : [
+            h('h3', {}, 'Which cipher is it?'),
+            h('ul', {}, hyps(ct).map(x => h('li', {}, x))),
+            p('These are hypotheses, not conclusions. Run the tools below under an assumption:'),
+            h('select', {
+              onchange: e => { S.hyp = e.target.value; render(); }
+            }, Object.entries(ALG).map(([id, x]) =>
+              h('option', { value: id, selected: id === ea }, 'Assume ' + x.name)
+            ))
+          ],
+          h('h3', {}, 'Attack lab: ' + a.name + (known ? '' : ' (assumed)')),
+          tools(ea, ct),
+          h('h3', { style: 'margin-top:16px' }, 'Test a candidate key'),
+          key,
+          h('button', {
+            class: 'btn',
+            onclick: () => {
+              try {
+                out.replaceChildren(
+                  h('p', {}, 'Candidate plaintext under this key: ', h('code', {}, a.dec(ct, key.value).out)),
+                  p('A candidate, not a confirmed result. Check whether it reads like language.')
+                );
+              } catch (e) {
+                out.replaceChildren(h('div', { class: 'err' }, '⚠ ' + e.message));
+              }
+            }
+          }, 'Try decrypting'),
+          out
+        )
+      );
+    }
+
+    /* ---------- shell ---------- */
+    const VIEWS = { home, chan, badr };
+    const NAV = [
+      ['home', 'Home'],
+      ['chan', 'Channel'],
+      ['badr', 'Badr’s Lab']
+    ];
+    function updateNav() {
+      document.querySelectorAll('#nav button').forEach((b, i) => {
+        b.classList.toggle('on', b.dataset.v === view);
+        b.disabled = i > S.step;
+      });
+    }
+    function render() {
+      cleanup.splice(0).forEach(f => f());
+      document.getElementById('main').replaceChildren(VIEWS[view]());
+      updateNav();
+    }
+    document.getElementById('nav').append(...NAV.map(([v, label], i) => {
+      const btn = h('button', {
+        onclick: () => {
+          if (i <= S.step) go(v);
+        }
+      }, label);
+      btn.dataset.v = v;
+      return btn;
+    }));
+    render();
+  </script>
+</body>
+</html>
